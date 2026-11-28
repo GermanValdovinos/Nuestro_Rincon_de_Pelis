@@ -41,11 +41,10 @@
     </div>
 
     <div class="nav-actions">
-      <!-- Estado de Señal del Servidor en Tiempo Real -->
+      <!-- Estado de Señal del Servidor en Tiempo Real (Icono Web) -->
       <div class="signal-pill" id="signalBadge" title="Estado del servidor multimedia">
-        <span class="signal-ping-wrapper">
-          <span class="signal-ping" id="statusPing"></span>
-          <span class="signal-dot" id="statusDot"></span>
+        <span class="signal-icon-wrap">
+          <i class="fa-solid fa-globe signal-icon" id="statusIcon"></i>
         </span>
         <span class="signal-label" id="statusText">Conectando...</span>
       </div>
@@ -116,7 +115,7 @@
         </video>
 
         <div class="player-top-bar" id="playerTopBar">
-          <button class="btn-back-arrow" id="backToHeroBtn" title="Volver a la portada">
+          <button class="btn-back-arrow" id="backToHeroBtn" title="Regresar al Catálogo">
             <i class="fa-solid fa-arrow-left"></i>
           </button>
           <div class="player-top-meta">
@@ -214,7 +213,7 @@
                 <i class="fa-solid fa-rotate-right"></i> Reintentar conexión
               </button>
               <button class="btn-offline-back" id="offlineBackBtn">
-                Volver a la portada
+                Regresar al Catálogo
               </button>
             </div>
           </div>

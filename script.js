@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. CONFIGURACIÓN DEL SERVIDOR MULTIMEDIA
 // =========================================================================
-const DEFAULT_SERVER_URL = 'https://devoted-aerospace-coleman-settlement.trycloudflare.com';
+const DEFAULT_SERVER_URL = 'https://attending-wellington-look-chem.trycloudflare.com';
 
 function getServerUrl() {
   const saved = localStorage.getItem('rincón_server_url');
@@ -139,8 +139,6 @@ const scrubPreviewVideo = document.getElementById('scrubPreviewVideo');
 const sceneTimeBadge = document.getElementById('sceneTimeBadge');
 
 const signalBadge = document.getElementById('signalBadge');
-const statusPing = document.getElementById('statusPing');
-const statusDot = document.getElementById('statusDot');
 const statusText = document.getElementById('statusText');
 const offlineOverlay = document.getElementById('offlineOverlay');
 const retryBtn = document.getElementById('retryBtn');
@@ -220,13 +218,9 @@ function setServerStatus(state) {
   currentServerState = state;
 
   signalBadge.className = 'signal-pill';
-  statusDot.className = 'signal-dot';
-  statusPing.className = 'signal-ping';
 
   if (state === 'online') {
     signalBadge.classList.add('online');
-    statusDot.classList.add('online');
-    statusPing.classList.add('online');
     statusText.textContent = 'Servidor en línea';
     offlineOverlay.classList.remove('visible');
     videoWrapper.classList.remove('is-offline');
@@ -239,8 +233,6 @@ function setServerStatus(state) {
     }
   } else if (state === 'offline') {
     signalBadge.classList.add('offline');
-    statusDot.classList.add('offline');
-    statusPing.classList.add('offline');
     statusText.textContent = 'Servidor fuera de línea';
 
     if (!playerStage.classList.contains('hidden')) {
@@ -509,7 +501,6 @@ customControls.addEventListener('pointerdown', (e) => {
   showControlsTemporarily(true);
 });
 
-// Sin stopPropagation en pointerup para permitir que window libere isScrubbing siempre
 customControls.addEventListener('pointerup', () => {
   showControlsTemporarily(true);
 });
@@ -742,7 +733,6 @@ timelineContainer.addEventListener('pointerdown', (e) => {
 });
 
 timelineContainer.addEventListener('pointermove', (e) => {
-  // Si el mouse se mueve sin botón presionado, asegura que no esté arrastrando
   if (e.pointerType === 'mouse' && e.buttons !== 1 && isScrubbing) {
     endScrubbing();
   }

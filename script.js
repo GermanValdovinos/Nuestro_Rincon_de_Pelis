@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. CONFIGURACIÓN DEL SERVIDOR MULTIMEDIA
 // =========================================================================
-const DEFAULT_SERVER_URL = 'https://attending-wellington-look-chem.trycloudflare.com';
+const DEFAULT_SERVER_URL = 'https://wiley-verbal-nathan-marble.trycloudflare.com';
 
 function getServerUrl() {
   const saved = localStorage.getItem('rincón_server_url');
@@ -211,7 +211,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // =========================================================================
-// 5. MONITOREO CONTINUO DEL SERVIDOR (EL AVISO SOLO SALE AL REPRODUCIR)
+// 5. MONITOREO CONTINUO DEL SERVIDOR VÍA /ping (SIN SATURAR CLOUDFLARE)
 // =========================================================================
 function setServerStatus(state) {
   const previousState = currentServerState;
@@ -229,7 +229,7 @@ function setServerStatus(state) {
       const streamUrl = `${getServerUrl()}/video/${activeMovie.filename}`;
       videoSource.src = streamUrl;
       player.load();
-      player.play().catch(() => {});
+      player.play().catch(() => { });
     }
   } else if (state === 'offline') {
     signalBadge.classList.add('offline');
@@ -244,59 +244,37 @@ function setServerStatus(state) {
   }
 }
 
-function checkServerHealthNow() {
+async function checkServerHealthNow() {
   if (isCheckingServer) return;
 
+  // Si el video ya está reproduciendo sin cortes, evita peticiones extra
   if (!player.paused && !player.ended && player.readyState >= 2) {
     setServerStatus('online');
     return;
   }
 
   isCheckingServer = true;
-  const targetMovie = activeMovie || movies[0];
-  const probeUrl = `${getServerUrl()}/video/${targetMovie.filename}?ping=${Date.now()}`;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 4000);
 
-  const probeVideo = document.createElement('video');
-  probeVideo.preload = 'metadata';
-  probeVideo.muted = true;
-  probeVideo.playsInline = true;
+  try {
+    const response = await fetch(`${getServerUrl()}/ping?t=${Date.now()}`, {
+      cache: 'no-store',
+      signal: controller.signal
+    });
+    clearTimeout(timeoutId);
 
-  let finished = false;
-  const cleanup = () => {
-    if (finished) return;
-    finished = true;
-    isCheckingServer = false;
-    probeVideo.removeAttribute('src');
-    probeVideo.load();
-  };
-
-  const timeoutId = setTimeout(() => {
-    if (!finished) {
-      cleanup();
+    if (response.ok) {
+      setServerStatus('online');
+    } else {
       setServerStatus('offline');
     }
-  }, 4200);
-
-  probeVideo.onloadedmetadata = () => {
+  } catch (_) {
     clearTimeout(timeoutId);
-    cleanup();
-    setServerStatus('online');
-  };
-
-  probeVideo.oncanplay = () => {
-    clearTimeout(timeoutId);
-    cleanup();
-    setServerStatus('online');
-  };
-
-  probeVideo.onerror = () => {
-    clearTimeout(timeoutId);
-    cleanup();
     setServerStatus('offline');
-  };
-
-  probeVideo.src = probeUrl;
-  probeVideo.load();
+  } finally {
+    isCheckingServer = false;
+  }
 }
 
 function startContinuousServerPolling() {
@@ -413,7 +391,7 @@ async function startPlaybackExperience(movie, startFromZero = false) {
     } else if (startFromZero) {
       player.currentTime = 0;
     }
-    player.play().catch(() => {});
+    player.play().catch(() => { });
   };
 
   if (player.readyState >= 1) {
@@ -435,12 +413,12 @@ async function closePlayerToHero() {
     disableForcedLandscape();
   }
   if (document.fullscreenElement && document.exitFullscreen) {
-    await document.exitFullscreen().catch(() => {});
+    await document.exitFullscreen().catch(() => { });
   } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
     document.webkitExitFullscreen();
   }
   if (screen.orientation && screen.orientation.unlock) {
-    try { screen.orientation.unlock(); } catch (_) {}
+    try { screen.orientation.unlock(); } catch (_) { }
   }
 
   playerStage.classList.add('hidden');
@@ -513,7 +491,7 @@ playerTopBar.addEventListener('pointerdown', (e) => {
 function togglePlay() {
   if (offlineOverlay.classList.contains('visible')) return;
   if (player.paused) {
-    player.play().catch(() => {});
+    player.play().catch(() => { });
   } else {
     player.pause();
   }
@@ -723,7 +701,7 @@ timelineContainer.addEventListener('pointerdown', (e) => {
   e.stopPropagation();
   isScrubbing = true;
   if (timelineContainer.setPointerCapture) {
-    try { timelineContainer.setPointerCapture(e.pointerId); } catch (_) {}
+    try { timelineContainer.setPointerCapture(e.pointerId); } catch (_) { }
   }
   updateSceneThumbnailPreview(e);
   if (player.duration) {
@@ -813,12 +791,12 @@ async function toggleFullscreen() {
   } else {
     if (isForcedLandscape) disableForcedLandscape();
     if (document.fullscreenElement && document.exitFullscreen) {
-      await document.exitFullscreen().catch(() => {});
+      await document.exitFullscreen().catch(() => { });
     } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
       document.webkitExitFullscreen();
     }
     if (screen.orientation && screen.orientation.unlock) {
-      try { screen.orientation.unlock(); } catch (_) {}
+      try { screen.orientation.unlock(); } catch (_) { }
     }
   }
   showControlsTemporarily(true);
@@ -921,12 +899,12 @@ function startCardPreview(card, movie) {
 
   previewVideo.onloadedmetadata = () => {
     previewVideo.currentTime = startSec;
-    previewVideo.play().catch(() => {});
+    previewVideo.play().catch(() => { });
   };
 
   if (previewVideo.readyState >= 1) {
     previewVideo.currentTime = startSec;
-    previewVideo.play().catch(() => {});
+    previewVideo.play().catch(() => { });
   }
 }
 

@@ -6,6 +6,11 @@ const cors = require('cors');
 const app = express();
 app.use(cors());
 
+// Ruta ligera para comprobar en tiempo real si el servidor está en línea
+app.get('/ping', (req, res) => {
+  res.status(200).send('ok');
+});
+
 app.get('/video/:filename', (req, res) => {
   // Apunta a la subcarpeta "pelis" que creaste
   const filePath = path.join(__dirname, 'pelis', req.params.filename);

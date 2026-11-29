@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. CONFIGURACIÓN DEL SERVIDOR MULTIMEDIA
 // =========================================================================
-const DEFAULT_SERVER_URL = 'https://collaborative-day-factors-regardless.trycloudflare.com';
+const DEFAULT_SERVER_URL = 'https://endorsed-conditioning-eleven-applied.trycloudflare.com';
 
 function getServerUrl() {
   const saved = localStorage.getItem('rincón_server_url');

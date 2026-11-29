@@ -99,15 +99,8 @@ body {
 }
 
 @keyframes pulseHeart {
-
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.16);
-  }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
 }
 
 .nav-actions {
@@ -167,13 +160,10 @@ body {
 }
 
 @keyframes serverPulseGreen {
-
-  0%,
-  100% {
+  0%, 100% {
     opacity: 1;
     filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.85));
   }
-
   50% {
     opacity: 0.45;
     filter: drop-shadow(0 0 1px rgba(16, 185, 129, 0.2));
@@ -181,13 +171,10 @@ body {
 }
 
 @keyframes serverPulseRed {
-
-  0%,
-  100% {
+  0%, 100% {
     opacity: 1;
     filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.9));
   }
-
   50% {
     opacity: 0.35;
     filter: drop-shadow(0 0 1px rgba(239, 68, 68, 0.2));
@@ -195,13 +182,10 @@ body {
 }
 
 @keyframes serverPulseAmber {
-
-  0%,
-  100% {
+  0%, 100% {
     opacity: 1;
     filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.8));
   }
-
   50% {
     opacity: 0.4;
     filter: drop-shadow(0 0 1px rgba(245, 158, 11, 0.2));
@@ -232,15 +216,8 @@ body {
 }
 
 @keyframes fadeSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .hero-card {
@@ -486,12 +463,13 @@ body {
   border: none;
 }
 
+/* Modo horizontal forzado compatible con iOS Safari (usa viewport visible real) */
 .video-wrapper.forced-landscape {
   position: fixed !important;
   top: 50% !important;
   left: 50% !important;
-  width: 100vh !important;
-  height: 100vw !important;
+  width: var(--ios-vh, 100dvh) !important;
+  height: var(--ios-vw, 100dvw) !important;
   max-height: none !important;
   transform: translate(-50%, -50%) rotate(90deg) !important;
   z-index: 99999 !important;
@@ -499,8 +477,32 @@ body {
   border: none !important;
 }
 
+/* Evita que el footer o la barra superior se encimen en iOS Safari */
 body.landscape-locked {
   overflow: hidden !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+body.landscape-locked .main-container {
+  z-index: 99999 !important;
+}
+
+body.landscape-locked .navbar,
+body.landscape-locked .love-footer,
+body.landscape-locked .catalog-section {
+  display: none !important;
+}
+
+/* Margen seguro para los controles en modo rotado de iOS */
+.video-wrapper.forced-landscape .player-top-bar {
+  padding: 16px 24px;
+}
+
+.video-wrapper.forced-landscape .custom-controls {
+  padding: 14px 24px 16px;
 }
 
 video#mainPlayer {
@@ -920,7 +922,6 @@ video#mainPlayer {
     transform: scale(1);
     opacity: 0.9;
   }
-
   100% {
     transform: scale(1.75);
     opacity: 0;

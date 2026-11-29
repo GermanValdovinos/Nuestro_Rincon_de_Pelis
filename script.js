@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. CONFIGURACIÓN DEL SERVIDOR MULTIMEDIA
 // =========================================================================
-const DEFAULT_SERVER_URL = 'https://passes-desktops-animal-positive.trycloudflare.com';
+const DEFAULT_SERVER_URL = 'https://collaborative-day-factors-regardless.trycloudflare.com';
 
 function getServerUrl() {
   const saved = localStorage.getItem('rincón_server_url');
@@ -24,7 +24,7 @@ const movies = [
     poster: 'img/imgpelicula1.jpg',
     fallbackPoster: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80',
     previewStart: 180,
-    desc: 'Lo que en el pasado fueron los Estados Unidos, ahora es una nación llamada Panem: un fastuoso Capitolio ejerce un control riguroso sobre los doce distritos que lo rodean y que están aislados entre sí. Cada distrito se ve obligado a enviar anualmente un chico y una chica entre los doce y los dieciocho años para que participen en los Hunger Games, que son transmitidos en directo por la televisión. Se trata de una lucha a muerte, en la que sólo puede haber un superviviente. Katniss Everdeen, una joven de dieciséis años, decide sustituir a su hermana en los juegos; pero para ella, que ya ha visto la muerte de cerca, la lucha por la supervivencia es su segunda naturaleza.'
+    desc: 'En un futuro distópico donde el Capitolio somete a doce distritos, Katniss Everdeen se ofrece como voluntaria para ocupar el lugar de su hermana menor en una competencia televisada a muerte en la que solo puede quedar un sobreviviente.'
   },
   {
     id: 2,
@@ -38,7 +38,7 @@ const movies = [
     poster: 'img/imgpelicula2.jpg',
     fallbackPoster: 'https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=900&q=80',
     previewStart: 210,
-    desc: 'Cuando Katniss Everdeen regresa sana y salva a casa tras ganar la 74ª edición anual de los Juegos del Hambre, junto a su compañero tributo Peeta Mellark. Ganar significa tener que dejar atrás a su familia y amigos, para emprender una "Gira de la Victoria" por los diferentes distritos. Por el camino, Katniss se da cuenta de que está comenzando a gestarse una rebelión, pero el Capitolio sigue manteniéndolo todo perfectamente bajo control, mientras el presidente Snow prepara la 75ª edición anual de los Juegos del Hambre, una competición que podría cambiar Panem para siempre...'
+    desc: 'Tras su victoria, Katniss y Peeta recorren los distritos en una gira oficial mientras crece una rebelión contra el Capitolio. Para frenarla, el presidente Snow organiza una edición especial de los Juegos que reunirá a antiguos vencedores.'
   },
   {
     id: 3,
@@ -52,7 +52,7 @@ const movies = [
     poster: 'img/imgpelicula3.jpg',
     fallbackPoster: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80',
     previewStart: 190,
-    desc: 'Katniss Everdeen en el Distrito 13 tras, literalmente, destrozar los juegos para siempre. Bajo el liderazgo de la Presidenta Coin y contando con las advertencias de los amigos en quien confía, Katniss expande sus alas al tiempo que lucha por salvar a Peeta y a una nación conmovida por su coraje...'
+    desc: 'Refugiada en el Distrito 13 tras escapar de la arena, Katniss acepta convertirse en el símbolo de la resistencia para unir a los distritos contra el Capitolio y rescatar a Peeta.'
   },
   {
     id: 4,
@@ -66,7 +66,7 @@ const movies = [
     poster: 'img/imgpelicula4.jpg',
     fallbackPoster: 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=900&q=80',
     previewStart: 240,
-    desc: 'Katniss Everdeen se da cuenta de que ya no sólo está en juego su supervivencia, sino también el futuro. Con Panem sumida en una guerra a gran escala, Katniss tendrá que plantar cara al presidente Snow en el enfrentamiento final. Katniss, acompañada por un grupo de sus mejores amigos, que incluye a Gale, Finnick y Peeta, emprende una misión con la unidad del Distrito 13, en la que arriesgan sus vidas para liberar a los ciudadanos de Panem y orquestan un intento de asesinato del presidente Snow, cada vez más obsesionado con destruirla. Las trampas mortales, los enemigos y las decisiones morales que aguardan a Katniss la pondrán en mayores aprietos que ninguna arena de Los Juegos del Hambre.'
+    desc: 'Con Panem en guerra abierta, Katniss lidera a un grupo de aliados en una misión peligrosa hacia el corazón del Capitolio para poner fin al régimen del presidente Snow.'
   },
   {
     id: 5,
@@ -80,7 +80,7 @@ const movies = [
     poster: 'img/imgpelicula5.jpg',
     fallbackPoster: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80',
     previewStart: 200,
-    desc: 'Años antes de convertirse en el tiránico Presidente de Panem, el Coriolanus Snow de 18 años es la última esperanza de su desvaneciente linaje, la una vez orgullosa familia que había caído en desgracia en un Capitolio post-guerra. Con los décimos Juegos del Hambre aproximándose rápidamente, el joven Snow se sorprende cuando es asignado como mentor de Lucy Gray Baird, la niña tributo del empobrecido Distrito 12. Pero luego de que Lucy Gray consigue toda la atención de Panem al cantar desafiante durante la ceremonia de la cosecha, Snow piensa que podría dar vuelta su suerte. Uniendo sus instintos de espectáculo y de encontrada astucia política, la carrera de Snow y Lucy Gray para sobrevivir revelerá quién es un pájaro cantor, y quién es una víbora.'
+    desc: 'Décadas antes de gobernar Panem, un joven Coriolanus Snow es asignado como mentor de Lucy Gray Baird, la tributo del Distrito 12, en la décima edición de los Juegos del Hambre.'
   }
 ];
 
@@ -247,7 +247,6 @@ function setServerStatus(state) {
 async function checkServerHealthNow() {
   if (isCheckingServer) return;
 
-  // Si el video ya está reproduciendo sin cortes, evita peticiones extra
   if (!player.paused && !player.ended && player.readyState >= 2) {
     setServerStatus('online');
     return;
@@ -378,7 +377,6 @@ async function startPlaybackExperience(movie, startFromZero = false) {
   }
   scrubPreviewVideo.src = streamUrl;
 
-  // Abre en pantalla completa tanto en web como en móvil (y rota en móvil)
   await enterFullscreenAndRotate();
 
   const savedTime = parseFloat(localStorage.getItem(`movie_time_${movie.id}`)) || 0;
@@ -463,7 +461,6 @@ function showControlsTemporarily(markAsFreshTap = false) {
   }
 
   clearTimeout(controlsTimeout);
-  // 4.5 segundos en móvil; 3.5 segundos en laptop/web
   const hideDelay = isMobileDevice() ? 4500 : 3500;
 
   if (!player.paused) {
@@ -636,7 +633,7 @@ bottomForwardBtn.addEventListener('click', (e) => {
 });
 
 // =========================================================================
-// 8. MINIATURA DE ESCENA, VOLUMEN Y ROTACIÓN MÓVIL
+// 8. MINIATURA DE ESCENA, VOLUMEN Y ROTACIÓN MÓVIL (COMPATIBLE CON iOS)
 // =========================================================================
 player.addEventListener('timeupdate', () => {
   if (!activeMovie || !player.duration) return;
@@ -802,8 +799,22 @@ async function toggleFullscreen() {
   showControlsTemporarily(true);
 }
 
+function syncForcedLandscapeSize() {
+  if (!isForcedLandscape) return;
+  const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+  document.documentElement.style.setProperty('--ios-vh', `${h}px`);
+  document.documentElement.style.setProperty('--ios-vw', `${w}px`);
+}
+
+window.addEventListener('resize', syncForcedLandscapeSize);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', syncForcedLandscapeSize);
+}
+
 function enableForcedLandscape() {
   isForcedLandscape = true;
+  syncForcedLandscapeSize();
   videoWrapper.classList.add('forced-landscape');
   document.body.classList.add('landscape-locked');
   fullscreenIcon.className = 'fa-solid fa-compress';
@@ -813,6 +824,8 @@ function disableForcedLandscape() {
   isForcedLandscape = false;
   videoWrapper.classList.remove('forced-landscape');
   document.body.classList.remove('landscape-locked');
+  document.documentElement.style.removeProperty('--ios-vh');
+  document.documentElement.style.removeProperty('--ios-vw');
   fullscreenIcon.className = 'fa-solid fa-expand';
 }
 
@@ -1085,7 +1098,7 @@ resetServerBtn.addEventListener('click', () => {
 });
 
 // =========================================================================
-// 12. TELEMETRÍA DE VISUALIZACIÓN POR DISPOSITIVO
+// 12. TELEMETRÍA DE VISUALIZACIÓN POR DISPOSITIVO (RUTA /sync)
 // =========================================================================
 function getDeviceId() {
   let id = localStorage.getItem('rincón_device_id');
@@ -1118,7 +1131,6 @@ function sendTelemetry(status = 'viendo') {
   }).catch(() => { });
 }
 
-// Reportar al iniciar, pausar y terminar
 player.addEventListener('play', () => sendTelemetry('viendo'));
 player.addEventListener('pause', () => {
   if (player.currentTime > 5 && player.currentTime < player.duration - 10) {
@@ -1127,7 +1139,6 @@ player.addEventListener('pause', () => {
 });
 player.addEventListener('ended', () => sendTelemetry('completada'));
 
-// Enviar "latido" cada 15 segundos mientras está reproduciendo
 player.addEventListener('timeupdate', () => {
   const now = Date.now();
   if (!player.paused && now - lastTelemetrySent > 15000) {

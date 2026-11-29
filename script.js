@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. CONFIGURACIÓN DEL SERVIDOR MULTIMEDIA
 // =========================================================================
-const DEFAULT_SERVER_URL = 'https://wiley-verbal-nathan-marble.trycloudflare.com';
+const DEFAULT_SERVER_URL = 'https://tar-dow-funk-minneapolis.trycloudflare.com';
 
 function getServerUrl() {
   const saved = localStorage.getItem('rincón_server_url');
@@ -1082,6 +1082,58 @@ resetServerBtn.addEventListener('click', () => {
   serverUrlInput.value = DEFAULT_SERVER_URL;
   saveFeedback.textContent = '✓ Restaurado al servidor por defecto.';
   checkServerHealthNow();
+});
+
+// =========================================================================
+// 12. TELEMETRÍA DE VISUALIZACIÓN POR DISPOSITIVO
+// =========================================================================
+function getDeviceId() {
+  let id = localStorage.getItem('rincón_device_id');
+  if (!id) {
+    id = 'dev-' + Math.random().toString(36).substring(2, 10);
+    localStorage.setItem('rincón_device_id', id);
+  }
+  return id;
+}
+
+let lastTelemetrySent = 0;
+
+function sendTelemetry(status = 'viendo') {
+  if (!activeMovie || !player.duration) return;
+
+  const percent = Math.min(100, Math.round((player.currentTime / player.duration) * 100));
+  const payload = {
+    deviceId: getDeviceId(),
+    deviceType: isMobileDevice() ? 'Móvil' : 'PC',
+    movieTitle: activeMovie.title,
+    percent,
+    status
+  };
+
+  fetch(`${getServerUrl()}/sync`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    keepalive: true
+  }).catch(() => { });
+}
+
+// Reportar al iniciar, pausar y terminar
+player.addEventListener('play', () => sendTelemetry('viendo'));
+player.addEventListener('pause', () => {
+  if (player.currentTime > 5 && player.currentTime < player.duration - 10) {
+    sendTelemetry('pausado');
+  }
+});
+player.addEventListener('ended', () => sendTelemetry('completada'));
+
+// Enviar "latido" cada 15 segundos mientras está reproduciendo
+player.addEventListener('timeupdate', () => {
+  const now = Date.now();
+  if (!player.paused && now - lastTelemetrySent > 15000) {
+    lastTelemetrySent = now;
+    sendTelemetry('viendo');
+  }
 });
 
 renderMovies();

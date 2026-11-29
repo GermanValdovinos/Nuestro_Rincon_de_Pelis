@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. CONFIGURACIÓN DEL SERVIDOR MULTIMEDIA
 // =========================================================================
-const DEFAULT_SERVER_URL = 'https://tar-dow-funk-minneapolis.trycloudflare.com';
+const DEFAULT_SERVER_URL = 'https://passes-desktops-animal-positive.trycloudflare.com';
 
 function getServerUrl() {
   const saved = localStorage.getItem('rincón_server_url');
